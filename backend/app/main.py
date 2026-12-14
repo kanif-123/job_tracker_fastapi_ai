@@ -20,8 +20,6 @@ async def home():
 async def health(db : Annotated[AsyncSession, Depends(get_db)]):
      await db.execute(text("SELECT 1"))
 # create a session or session is started manually
-      
-  
      return{
         "status": "ok",  "database": "ok"
     }
